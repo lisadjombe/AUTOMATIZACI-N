@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Imelda Djombe - Servicios Tecnológicos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0f172a;
+            color: #f1f5f9;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            padding: 60px 20px;
+            text-align: center;
+            border-bottom: 3px solid #3b82f6;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, #60a5fa, #3b82f6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            color: #cbd5e1;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+
+        /* Botones de contacto rápido */
+        .quick-contact {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .quick-btn {
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+
+        .whatsapp-btn {
+            background: #25D366;
+            color: white;
+        }
+
+        .email-btn {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .phone-btn {
+            background: #ef4444;
+            color: white;
+        }
+
+        .quick-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Servicios */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 50px 0;
+        }
+
+        .service-card {
+            background: #1e293b;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            border: 2px solid #334155;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .service-card:hover {
+            border-color: #3b82f6;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.2);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: #60a5fa;
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #f8fafc;
+        }
+
+        .service-card p {
+            color: #cbd5e1;
+            font-size: 1rem;
+        }
+
+        /* Sección de contacto */
+        .contact-section {
+            background: #1e293b;
+            border-radius: 20px;
+            padding: 40px;
+            margin: 60px 0;
+            border: 2px solid #334155;
+        }
+
+        .contact-section h2 {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            color: #f8fafc;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .contact-info h3 {
+            font-size: 1.6rem;
+            margin-bottom: 25px;
+            color: #f8fafc;
+        }
+
+        .contact-details {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .contact-details li {
+            padding: 15px 0;
+            color: #cbd5e1;
+            border-bottom: 1px solid #334155;
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-details li i {
+            color: #60a5fa;
+            margin-right: 15px;
+            font-size: 1.2rem;
+            width: 25px;
+        }
+
+        /* Formulario */
+        .contact-form {
+            background: #0f172a;
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid #334155;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #f8fafc;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px;
+            background-color: #1e293b;
+            border: 1px solid #475569;
+            border-radius: 8px;
+            color: #f8fafc;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: linear-gradient(to right, #3b82f6, #60a5fa);
+            color: white;
+            border: none;
+            padding: 16px 30px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
+        }
+
+        /* Mensajes */
+        .form-message {
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: center;
+            display: none;
+        }
+
+        .success-message {
+            background: rgba(34, 197, 94, 0.2);
+            border: 1px solid #22c55e;
+            color: #22c55e;
+        }
+
+        .error-message {
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid #ef4444;
+            color: #ef4444;
+        }
+
+        /* Modal de confirmación */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: #1e293b;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            border: 2px solid #3b82f6;
+            text-align: center;
+        }
+
+        .modal-icon {
+            font-size: 4rem;
+            color: #22c55e;
+            margin-bottom: 20px;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .modal-btn {
+            padding: 12px 25px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .modal-btn.primary {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .modal-btn.secondary {
+            background: #475569;
+            color: white;
+        }
+
+        .modal-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+            border-top: 1px solid #334155;
+            color: #94a3b8;
+        }
+
+        .footer-contact {
+            margin-top: 20px;
+            font-size: 1rem;
+        }
+
+        .footer-contact a {
+            color: #60a5fa;
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .contact-section {
+                padding: 25px 20px;
+            }
+            
+            .service-card {
+                padding: 20px;
+            }
+            
+            .quick-contact {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .quick-btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+            
+            .modal-buttons {
+                flex-direction: column;
+            }
+            
+            .modal-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <h1><i class="fas fa-rocket"></i> Imelda Djombe</h1>
+            <p class="tagline">Servicios Tecnológicos Profesionales - Desarrollo Web, Apps Móviles y Consultoría IT</p>
+            
+            <div class="quick-contact">
+                <a href="https://wa.me/34623274556?text=Hola%20Imelda,%20vi%20tu%20página%20web%20y%20quiero%20información" 
+                   class="quick-btn whatsapp-btn" target="_blank">
+                    <i class="fab fa-whatsapp"></i> WhatsApp
+                </a>
+                <a href="mailto:imelda.djombe@hotmail.com" 
+                   class="quick-btn email-btn">
+                    <i class="fas fa-envelope"></i> Email
+                </a>
+                <a href="tel:+34623274556" 
+                   class="quick-btn phone-btn">
+                    <i class="fas fa-phone"></i> +34 623 274 556
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Servicios -->
+        <section>
+            <h2 style="text-align: center; margin-bottom: 40px; color: #f8fafc;">
+                <i class="fas fa-star"></i> Servicios que Ofrezco
+            </h2>
+            
+            <div class="services-grid">
+                <div class="service-card" onclick="seleccionarServicio('Sistema de Citas Inteligente')">
+                    <div class="service-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3>Sistemas de Citas</h3>
+                    <p>Automatización completa de reservas online para tu negocio.</p>
+                </div>
+                
+                <div class="service-card" onclick="seleccionarServicio('Desarrollo Web')">
+                    <div class="service-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>Desarrollo Web</h3>
+                    <p>Páginas web modernas, rápidas y optimizadas para SEO.</p>
+                </div>
+                
+                <div class="service-card" onclick="seleccionarServicio('Aplicaciones Móviles')">
+                    <div class="service-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Apps Móviles</h3>
+                    <p>Aplicaciones para iOS y Android con diseño profesional.</p>
+                </div>
+                
+                <div class="service-card" onclick="seleccionarServicio('Consultoría Tecnológica')">
+                    <div class="service-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Consultoría IT</h3>
+                    <p>Asesoramiento para transformación digital de empresas.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contacto -->
+        <section class="contact-section">
+            <h2><i class="fas fa-envelope"></i> Contáctame</h2>
+            <p style="text-align: center; color: #cbd5e1; margin-bottom: 30px;">
+                Completa el formulario y te responderé en menos de 24 horas.
+            </p>
+            
+            <div class="contact-container">
+                <!-- Información -->
+                <div class="contact-info">
+                    <h3><i class="fas fa-info-circle"></i> Mis Datos</h3>
+                    <ul class="contact-details">
+                        <li>
+                            <i class="fas fa-user"></i>
+                            <strong>Nombre:</strong> Imelda Djombe
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <strong>Email:</strong> imelda.djombe@hotmail.com
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <strong>Teléfono:</strong> +34 623 274 556
+                        </li>
+                        <li>
+                            <i class="fab fa-whatsapp"></i>
+                            <strong>WhatsApp:</strong> +34 623 274 556
+                        </li>
+                        <li>
+                            <i class="fas fa-clock"></i>
+                            <strong>Horario:</strong> Lunes a Viernes, 9:00-18:00
+                        </li>
+                    </ul>
+                    
+                    <div style="margin-top: 30px;">
+                        <h4><i class="fas fa-share-alt"></i> Contacto Rápido</h4>
+                        <div class="quick-contact" style="justify-content: flex-start;">
+                            <a href="https://wa.me/34623274556?text=Hola%20Imelda,%20quiero%20información%20sobre%20tus%20servicios" 
+                               class="quick-btn whatsapp-btn" target="_blank" style="padding: 10px 20px;">
+                                <i class="fab fa-whatsapp"></i> WhatsApp
+                            </a>
+                            <a href="mailto:imelda.djombe@hotmail.com" 
+                               class="quick-btn email-btn" style="padding: 10px 20px;">
+                                <i class="fas fa-envelope"></i> Email
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Formulario -->
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name"><i class="fas fa-user"></i> Nombre completo *</label>
+                            <input type="text" id="name" name="name" required placeholder="Tu nombre">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email"><i class="fas fa-envelope"></i> Email *</label>
+                            <input type="email" id="email" name="email" required placeholder="tu@email.com">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="service"><i class="fas fa-cog"></i> Servicio de interés *</label>
+                            <select id="service" name="service" required>
+                                <option value="" disabled selected>Selecciona un servicio</option>
+                                <option value="Sistema de Citas Inteligente">Sistema de Citas Inteligente</option>
+                                <option value="Desarrollo Web">Desarrollo Web</option>
+                                <option value="Aplicaciones Móviles">Aplicaciones Móviles</option>
+                                <option value="Consultoría Tecnológica">Consultoría Tecnológica</option>
+                                <option value="Varios servicios">Varios servicios</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message"><i class="fas fa-comment"></i> Tu mensaje *</label>
+                            <textarea id="message" name="message" required 
+                                      placeholder="Cuéntame sobre tu proyecto, necesidades, presupuesto..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-paper-plane"></i> Enviar Mensaje
+                        </button>
+                        
+                        <div id="formMessage" class="form-message"></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>© 2026 Imelda Djombe - Servicios Tecnológicos Profesionales</p>
+            <div class="footer-contact">
+                <p>
+                    <i class="fas fa-envelope"></i> 
+                    <a href="mailto:imelda.djombe@hotmail.com">imelda.djombe@hotmail.com</a> | 
+                    <i class="fas fa-phone"></i> +34 623 274 556 |
+                    <i class="fas fa-globe"></i> Desarrollo Web Profesional
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de confirmación -->
+    <div class="modal" id="confirmationModal">
+        <div class="modal-content">
+            <div class="modal-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2 style="color: #f8fafc; margin-bottom: 15px;">¡Mensaje Preparado!</h2>
+            <p style="color: #cbd5e1; margin-bottom: 10px;">Se abrirá tu programa de email con el mensaje listo para enviar.</p>
+            <p style="color: #60a5fa; font-weight: 600; margin-bottom: 20px;">
+                <i class="fas fa-envelope"></i> Para: imelda.djombe@hotmail.com
+            </p>
+            <div class="modal-buttons">
+                <button class="modal-btn primary" onclick="abrirEmail()">
+                    <i class="fas fa-envelope"></i> Abrir Email
+                </button>
+                <button class="modal-btn secondary" onclick="cerrarModal()">
+                    <i class="fas fa-times"></i> Cancelar
+                </button>
+            </div>
+            <p style="margin-top: 20px; font-size: 0.9em; color: #94a3b8;">
+                Si no se abre, envía manualmente a: imelda.djombe@hotmail.com
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // ========== CONFIGURACIÓN ==========
+        let solicitudActual = null;
+
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', function() {
+            configurarFormulario();
+            configurarTarjetasServicios();
+        });
+
+        // ========== FUNCIONES DEL FORMULARIO ==========
+        function configurarFormulario() {
+            const form = document.getElementById('contactForm');
+            const messageDiv = document.getElementById('formMessage');
+            
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Obtener datos
+                const nombre = document.getElementById('name').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const servicio = document.getElementById('service').value;
+                const mensaje = document.getElementById('message').value.trim();
+                
+                // Validar
+                if (!nombre || !email || !servicio || !mensaje) {
+                    mostrarMensaje('Por favor, completa todos los campos obligatorios.', 'error');
+                    return;
+                }
+                
+                if (!validarEmail(email)) {
+                    mostrarMensaje('Por favor, introduce un email válido.', 'error');
+                    return;
+                }
+                
+                if (mensaje.length < 10) {
+                    mostrarMensaje('Por favor, escribe un mensaje más detallado (mínimo 10 caracteres).', 'error');
+                    return;
+                }
+                
+                // Crear solicitud
+                solicitudActual = {
+                    id: 'SOL-' + Date.now(),
+                    fecha: new Date().toLocaleString('es-ES'),
+                    nombre: nombre,
+                    email: email,
+                    servicio: servicio,
+                    mensaje: mensaje
+                };
+                
+                // Guardar en localStorage (opcional)
+                guardarEnLocalStorage(solicitudActual);
+                
+                // Mostrar modal de confirmación
+                mostrarModal();
+                
+                // Limpiar formulario
+                setTimeout(() => {
+                    form.reset();
+                    mostrarMensaje('', '');
+                }, 1000);
+            });
+        }
+
+        function validarEmail(email) {
+            const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return regex.test(email);
+        }
+
+        function guardarEnLocalStorage(solicitud) {
+            try {
+                let solicitudes = JSON.parse(localStorage.getItem('solicitudes_imelda') || '[]');
+                solicitudes.push(solicitud);
+                if (solicitudes.length > 50) solicitudes = solicitudes.slice(-50);
+                localStorage.setItem('solicitudes_imelda', JSON.stringify(solicitudes));
+            } catch (e) {
+                console.log('No se pudo guardar en localStorage');
+            }
+        }
+
+        // ========== MODAL ==========
+        function mostrarModal() {
+            document.getElementById('confirmationModal').style.display = 'flex';
+            
+            // Auto-abrir email después de 4 segundos
+            setTimeout(() => {
+                if (document.getElementById('confirmationModal').style.display === 'flex') {
+                    abrirEmail();
+                }
+            }, 4000);
+        }
+
+        function cerrarModal() {
+            document.getElementById('confirmationModal').style.display = 'none';
+            solicitudActual = null;
+        }
+
+        function abrirEmail() {
+            if (!solicitudActual) {
+                mostrarMensaje('Error: No hay datos de solicitud.', 'error');
+                cerrarModal();
+                return;
+            }
+            
+            // Crear cuerpo del email
+            const cuerpo = `Hola Imelda, me llamo ${solicitudActual.nombre}.
+
+Estoy interesado/a en el servicio de: ${solicitudActual.servicio}
+
+Mi email de contacto es: ${solicitudActual.email}
+
+Mi mensaje/proyecto:
+${solicitudActual.mensaje}
+
+Fecha: ${solicitudActual.fecha}
+ID de solicitud: ${solicitudActual.id}
+
+---
+Enviado desde tu página web
+            `.trim();
+            
+            // Codificar para URL
+            const asunto = encodeURIComponent(`Solicitud: ${solicitudActual.servicio}`);
+            const cuerpoCodificado = encodeURIComponent(cuerpo);
+            
+            // Crear enlace mailto
+            const mailtoLink = `mailto:imelda.djombe@hotmail.com?subject=${asunto}&body=${cuerpoCodificado}`;
+            
+            // Abrir email
+            window.open(mailtoLink, '_blank');
+            
+            // Cerrar modal
+            setTimeout(() => {
+                cerrarModal();
+                mostrarMensaje('✅ Email abierto. Por favor, revisa tu programa de email.', 'success');
+            }, 1000);
+        }
+
+        // ========== SERVICIOS ==========
+        function configurarTarjetasServicios() {
+            document.querySelectorAll('.service-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    this.style.transform = 'translateY(-5px)';
+                    this.style.boxShadow = '0 10px 25px rgba(59, 130, 246, 0.3)';
+                    
+                    setTimeout(() => {
+                        this.style.transform = 'translateY(-5px)';
+                    }, 300);
+                });
+            });
+        }
+
+        function seleccionarServicio(servicio) {
+            document.getElementById('service').value = servicio;
+            document.querySelector('.contact-section').scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+            
+            mostrarMensaje(`Servicio "${servicio}" seleccionado. Ahora completa el formulario.`, 'success');
+        }
+
+        // ========== MENSAJES ==========
+        function mostrarMensaje(texto, tipo) {
+            const messageDiv = document.getElementById('formMessage');
+            messageDiv.textContent = texto;
+            messageDiv.className = `form-message ${tipo}-message`;
+            messageDiv.style.display = texto ? 'block' : 'none';
+            
+            if (texto && tipo === 'success') {
+                setTimeout(() => {
+                    messageDiv.style.display = 'none';
+                }, 5000);
+            }
+        }
+
+        // ========== FUNCIONES PARA TÍ (admin) ==========
+        // Para ver las solicitudes guardadas, abre la Consola (F12) y escribe:
+        // verSolicitudes()
+        
+        window.verSolicitudes = function() {
+            const solicitudes = JSON.parse(localStorage.getItem('solicitudes_imelda') || '[]');
+            
+            if (solicitudes.length === 0) {
+                console.log('📭 No hay solicitudes guardadas');
+                alert('No hay solicitudes guardadas');
+                return;
+            }
+            
+            console.table(solicitudes);
+            alert(`Tienes ${solicitudes.length} solicitudes guardadas.\n\nMira la consola (F12) para ver detalles.`);
+            return solicitudes;
+        };
+
+        window.limpiarSolicitudes = function() {
+            if (confirm('¿Borrar TODAS las solicitudes guardadas?')) {
+                localStorage.removeItem('solicitudes_imelda');
+                alert('🗑️ Solicitudes borradas');
+            }
+        };
+    </script>
+</body>
+</html>
